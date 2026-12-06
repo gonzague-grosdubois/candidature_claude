@@ -35,8 +35,12 @@ window.WD = (() => {
   // Bouton par libellé de question (ex. « US, UK or EU PERSON »).
   const btnByLabel = re => [...document.querySelectorAll('button[aria-haspopup=listbox]')]
     .find(b => re.test((b.closest('[data-automation-id^=formField]') || b.parentElement.parentElement).innerText));
-  const radio = (re, label) => { const r = [...document.querySelectorAll('input[type=radio]')].find(x => re.test(x.closest('fieldset,[role=group],div')?.innerText || '') && (document.querySelector(`label[for="${x.id}"]`) || {}).innerText === label); if (r && !r.checked) r.click(); return !!r && r.checked; };
-  const check = re => { const c = [...document.querySelectorAll('input[type=checkbox]')].find(x => re.test((x.closest('div')?.parentElement || x.parentElement).innerText)); if (c && !c.checked) c.click(); return !!c && c.checked; };
+  const lab = x => (document.querySelector(`label[for="${x.id}"]`) || {}).innerText?.trim() || '';
+  const grp = x => (x.closest('fieldset') || x.closest('[data-automation-id^=formField]') || x.closest('[role=group]') || document.body).innerText;
+  // Radio : option `label` dans le groupe dont la question matche re ; à défaut, le seul groupe Yes/No de la page.
+  const radio = (re, label) => { const rs = [...document.querySelectorAll('input[type=radio]')].filter(x => lab(x) === label); const r = rs.find(x => re.test(grp(x))) || (rs.length === 1 ? rs[0] : null); if (r && !r.checked) r.click(); return !!r && r.checked; };
+  // Case : libellé (label for) qui matche re, sinon question du groupe, sinon la seule case de la page (consentement).
+  const check = re => { const cs = [...document.querySelectorAll('input[type=checkbox]')]; const c = cs.find(x => re.test(lab(x))) || cs.find(x => re.test(grp(x))) || (cs.length === 1 ? cs[0] : null); if (c && !c.checked) c.click(); return !!c && c.checked; };
 
   async function info(p) {
     await sleep(1000);
@@ -67,5 +71,6 @@ window.WD = (() => {
 //  1) coller workday.js + `await WD.info(P)` (P = contenu de profile.json)
 //  2) WD.next() ; puis file_upload (CV + lettre) ; `await WD.edu(P,['Risk Management'])` ; WD.next()
 //  3) questions : `await WD.select(WD.btnByLabel(/EU PERSON/i),'Yes'); WD.check(/EU person/)` ; WD.next()
-//  4) consentement : WD.check(/accept the Terms/i) ; WD.next() ; puis WD.next() sur Review (= Submit) ; vérifier location.pathname = jobTasks/completed
+//  4) consentement : WD.check(/accept/i) ; WD.next() ; puis WD.next() sur Review (= Submit) ; vérifier location.pathname = jobTasks/completed
+// Testé OK le 06/12 sur OCBC JR00011429 : info + edu + select + check en ~6 appels JS, zéro clic coordonnées (seul le login reste en clics réels).
 // Si une fonction renvoie « aucune option » ou « introuvable » : seulement là, repasser en clics réels.
