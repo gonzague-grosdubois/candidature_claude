@@ -1,0 +1,11 @@
+{
+  "firstName": "Gonzague", "lastName": "GROS-DUBOIS",
+  "address": "2 avenue Pasteur", "city": "Mareil-Marly", "postalCode": "78750", "country": "France",
+  "phoneLocal": "783871857", "phoneCountry": "France (+33)",
+  "email": "gonzague.grosdubois@gmail.com",
+  "school": "ESSCA School of Management", "schoolFallback": "Others",
+  "degree": "Masters", "fieldOfStudy": "Finance", "gpa": "3.5/4",
+  "eduFrom": "2022", "eduTo": "2028", "graduation": "07/2028",
+  "workAuth": {"EU": "Yes", "CH": "Yes (EU/EFTA citizen)", "UK": "No, will require sponsorship", "US": "No, will require sponsorship", "ASIA": "No, will require sponsorship"},
+  "source": ["eFinancial", "efinancial"]
+}

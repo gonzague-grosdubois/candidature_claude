@@ -1,0 +1,9 @@
+{
+  "ref": "JR00000000", "entreprise": "OCBC", "ats": "workday", "tenant": "ocbc.wd102", "site": "External",
+  "url_apply": "https://ocbc.wd102.myworkdayjobs.com/en-US/External/job/.../apply/applyManually",
+  "cv": "/home/claude/up/Resume_Gros-Dubois_Gonzague_<X>.pdf",
+  "lettre": "/home/claude/up/CoverLetter_Gros-Dubois_Gonzague_<X>.pdf",
+  "skills": ["Risk Management"],
+  "questions": [{"label": "EU PERSON", "type": "select", "valeur": "Yes"}, {"label": "EU person", "type": "check"}],
+  "dispo_debut": "04/01/2027", "duree_mois": 6, "zone_droit_travail": "ASIA"
+}
