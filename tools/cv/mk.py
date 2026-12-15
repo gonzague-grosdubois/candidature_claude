@@ -20,7 +20,7 @@ def build(out,poste,ent,mois,b1,b2,over=None):
     setruns(P[8],['ESSCA School of Management\t','','Paris, France'])
     setruns(P[9],['Master 1 en Finance, Comptabilité et Contrôle de gestion\t','Sept 2025 - Mai 2026'])
     one(P[10],T['m1c'])
-    setruns(P[12],['Admis en MSc Finance & Data Analytics\t','Sept 2027 - Juil 2028 (prévu)'])
+    setruns(P[12],['Admis en MSc Finance & Data Analytics\t',T.get('mscd','Sept 2027 - Juil 2028 (prévu)')])
     one(P[13],T['mscc'])
     setruns(P[15],['Ritsumeikan Asia Pacific University\tBeppu, Japon'])
     setruns(P[16],["Semestre d'échange universitaire\t",'Avr 2025 - Juil 2025',''])
