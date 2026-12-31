@@ -136,7 +136,10 @@ EN = {
 
 def over(piste, lang, poste, ent, mois):
     D = FR if lang == 'fr' else EN
-    o = {'profil': ' '.join([D['p1'].format(poste=poste, ent=ent, mois=mois), D['p2'][piste], D['p3'][piste]]),
+    # Profil minimaliste (choix de Gonzi du 31/12/2026) : une seule phrase, sans p2/p3.
+    PROF = {'fr': "Étudiant en Master Finance (ESSCA), en césure : stage de 6 mois en {poste} chez {ent} à partir de {mois}.",
+            'en': "Master in Finance student (ESSCA) on a gap year, seeking a six month {poste} internship at {ent} from {mois}."}
+    o = {'profil': PROF[lang].format(poste=poste, ent=ent, mois=mois),
          'm1c': D['m1c'][piste], 'mscc': D['mscc'][piste],
          'mec1': D['mec'][piste][0], 'mec2': D['mec'][piste][1],
          'rs1': D['rs'][piste][0], 'rs2': D['rs'][piste][1]}
