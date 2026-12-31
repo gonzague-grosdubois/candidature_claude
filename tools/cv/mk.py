@@ -45,7 +45,7 @@ def build(out,poste,ent,mois,b1,b2,over=None):
     one(P[49],T['c1'])
     one(P[50],T['c2'])
     one(P[51],T['c3'])
-    setruns(P[53],['Système de trading BTC court terme sur Polymarket','\t','','Mars 2026 - Juil 2026',''])
+    setruns(P[53],['Système de trading BTC court terme sur Polymarket','\t','Mars 2026 - Juil 2026','',''])
     setruns(P[54],[T['p0'],'',''])
     one(P[55],T['p1'])
     one(P[56],T['p2'])
