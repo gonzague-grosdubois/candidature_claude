@@ -1,3 +1,4 @@
+from fontfix import force_font
 import docx, sys, json, re
 base='/home/claude/cv_out/base_norm.docx'
 A="Construction de propositions d'allocation pour les clients en assurance vie et PER (choix des supports, profil de risque, frais) et préparation des présentations de stratégie patrimoniale utilisées par les conseillers"
@@ -17,7 +18,7 @@ def build(out,poste,ent,mois,b1,b2,over=None):
     one(P[3],'Profil') if False else setruns(P[3],['Profil',''])
     one(P[4],T['profil'] if 'profil' in T else f"Étudiant en Master Finance (ESSCA Grande École), cherche un stage de 6 mois (poste : {poste}) chez {ent} à partir de {mois}. Deux systèmes de trading automatisés construits à l'aide d'outils d'IA (signaux, exécution, suivi du P&L en temps réel). Actuellement Assistant Conseiller en Gestion de Patrimoine chez L&A Finance ; revendeur indépendant de 2018 à 2025 (marge nette ~50 %).")
     setruns(P[6],['Formation',''])
-    setruns(P[8],['ESSCA School of Management\t','','Paris, France'])
+    pass  # P8 constant in base
     setruns(P[9],['Master 1 en Finance, Comptabilité et Contrôle de gestion\t','Sept 2025 - Mai 2026'])
     one(P[10],T['m1c'])
     setruns(P[12],['Admis en MSc Finance & Data Analytics\t',T.get('mscd','Sept 2027 - Juil 2028 (prévu)')])
@@ -63,6 +64,7 @@ def build(out,poste,ent,mois,b1,b2,over=None):
             old=r._r.rPr
             if old is not None: r._r.remove(old)
             r._r.insert(0,copy.deepcopy(src))
+    force_font(d)
     d.save(out)
 if __name__=='__main__':
     a=sys.argv; build(a[1],a[2],a[3],a[4],a[5],a[6])
