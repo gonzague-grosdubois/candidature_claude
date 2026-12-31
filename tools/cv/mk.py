@@ -1,4 +1,4 @@
-from fontfix import force_font
+from fontfix import force_font, set_la_end
 import docx, sys, json, re
 base='/home/claude/cv_out/base_norm.docx'
 A="Construction de propositions d'allocation pour les clients en assurance vie et PER (choix des supports, profil de risque, frais) et préparation des présentations de stratégie patrimoniale utilisées par les conseillers"
@@ -64,6 +64,7 @@ def build(out,poste,ent,mois,b1,b2,over=None):
             old=r._r.rPr
             if old is not None: r._r.remove(old)
             r._r.insert(0,copy.deepcopy(src))
+    set_la_end(d, T.get('profil',''), 'fr')
     force_font(d)
     d.save(out)
 if __name__=='__main__':

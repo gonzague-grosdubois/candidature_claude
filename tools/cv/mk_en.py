@@ -1,5 +1,5 @@
 import docx
-from fontfix import force_font
+from fontfix import force_font, set_la_end
 base='/home/claude/cv_out/base_en_2711.docx'
 LA={'A':"Built client asset allocation proposals across life insurance and retirement plans (fund mix, risk profile, fees) and prepared the client strategy presentations used by advisors",
 'B':"Drafted post-meeting wealth analysis notes and client audit files from recorded meetings, and prepared advisor briefings ahead of prospect meetings using AI workflows",
@@ -16,5 +16,6 @@ def build(out,profile,b1,b2):
     for p in d.paragraphs:
         for r in p.runs:
             if r.font.name is None: r.font.name='Garamond'
+    set_la_end(d, profile, 'en')
     force_font(d)
     d.save(out)
